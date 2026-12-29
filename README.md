@@ -47,6 +47,6 @@ All motion respects `prefers-reduced-motion`; content is readable without JavaSc
 
 - Replace placeholder case studies, team and studio photos.
 - Logo SVG (header currently uses a text wordmark).
-- Social profile links and the studio email (`hello@rukurustudio.com` is a placeholder).
+- Studio email: hey@rukurustudio.com. Socials: Instagram and Behance (@rukurustd), WhatsApp.
 - Showreel video (Home shows it automatically once set in Site settings).
 - Open Graph images per page.

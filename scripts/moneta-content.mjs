@@ -18,6 +18,18 @@ async function img(file, alt) {
   }
   return { _type: 'media', alt, image: { _type: 'image', asset: { _type: 'reference', _ref: cache[file] } } }
 }
+// Animations (converted from Figma GIFs to light MP4s) are stored as Sanity files;
+// a first-frame poster gives the frame its size and loading colour.
+async function vid(file, alt) {
+  if (!cache[file]) {
+    process.stdout.write(`  upload ${file}\n`)
+    const asset = await client.assets.upload('file', fs.createReadStream(path.join(DIR, file)), { filename: file, contentType: 'video/mp4' })
+    cache[file] = asset.url
+  }
+  const poster = await img(file.replace('.mp4', '-poster.jpg'), alt)
+  return { ...poster, videoUrl: cache[file] }
+}
+const fullVid = async (file, alt) => ({ _key: key(), _type: 'fullMedia', media: await vid(file, alt) })
 let k = 0
 const key = () => `m${++k}`
 const full = async (file, alt) => ({ _key: key(), _type: 'fullMedia', media: await img(file, alt) })
@@ -52,7 +64,11 @@ const sections = [
   await grid(['moneta-14a-mobile.jpg', 'Moneta mobile app'], ['moneta-14b-mobile.jpg', 'Moneta mobile app in hand'], ['moneta-14c-mobile.jpg', 'Moneta mobile app in hand']),
   await full('moneta-16-pitch-deck.jpg', 'Moneta pitch deck'),
   await full('moneta-17-brand-application.jpg', 'Brand application: social profile and premium cards'),
-  await two(['moneta-18-business-card.jpg', 'Moneta business cards'], ['moneta-19-social.jpg', 'Moneta social media posts']),
+  await full('moneta-18-business-card.jpg', 'Moneta business cards'),
+  text('Built for the feed', 'On social, the system moves: Flow Lines, the card and the product screens become posts and stories that speak to founders where they already spend their time.'),
+  await fullVid('moneta-v19-instagram-feed.mp4', 'Moneta Instagram feed: posts scrolling around a phone'),
+  await fullVid('moneta-v20-instagram-stories.mp4', 'Moneta Instagram stories'),
+  await fullVid('moneta-v21-social-wall.mp4', 'Wall of Moneta social posts in motion'),
   await full('moneta-20-app-store.jpg', 'Moneta app store profile'),
   await full('moneta-21-logo-mockup.jpg', 'Moneta symbol in glass'),
   await two(['moneta-22-poster.jpg', 'Moneta poster and tagline'], ['moneta-23-banner.jpg', 'Moneta conference banner']),
@@ -64,7 +80,7 @@ await client
   .set({
     summary: 'A business banking platform for modern companies, bringing payments, cards and cash flow into one connected system.',
     accent: '#879BF8',
-    heroMedia: await img('moneta-01-hero.jpg', 'Moneta billboards in a station: Business Banking, Built Around Modern Companies'),
+    heroMedia: await vid('moneta-v01-billboards.mp4', 'Moneta billboards in a station: Business Banking, Built Around Modern Companies'),
     challenge: 'Modern businesses have outgrown traditional banking. Disconnected financial tools, manual workflows and limited visibility make it harder for teams to manage money efficiently and scale with confidence.',
     approach: 'Built for the next generation of businesses, Moneta reimagines business banking as one connected platform. Our vision: simplify the complexity so businesses can grow without friction. We shaped the brand around that idea — trust first, clarity by design, built to scale.',
     solution: 'Unified banking: payments, corporate cards and business accounts in one platform. Built to scale: secure infrastructure that grows with startups and scale-ups. Complete visibility: real-time insight into cash flow, expenses and performance. The identity carries the same promise across product, marketing and the street.',
@@ -73,4 +89,4 @@ await client
   })
   .commit()
 
-console.log(`Done: Moneta updated (${Object.keys(cache).length} images). The Home thumbnail was left as it was.`)
+console.log(`Done: Moneta updated (${Object.keys(cache).length} files). The Home thumbnail was left as it was.`)

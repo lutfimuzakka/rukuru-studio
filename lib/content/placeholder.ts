@@ -9,14 +9,15 @@ export const settings: SiteSettings = {
   taglineWords: ['Simple.', 'Strategic.', 'Unforgettable.'],
   intro:
     'Rukuru Studio is a branding studio in Malang. We help founders and teams turn an idea into a brand people recognise, remember and choose — from the first strategy session to the last asset.',
-  email: 'hello@rukurustudio.com',
+  email: 'hey@rukurustudio.com',
   whatsapp: '62881081937959',
   whatsappDisplay: '+62 881 0819 37959',
   city: 'Malang',
   country: 'Indonesia',
   timezone: 'Asia/Jakarta',
   socials: [
-    // Add Instagram, Behance and LinkedIn profile links here (or in Sanity).
+    { label: 'Instagram', href: 'https://www.instagram.com/rukurustd/' },
+    { label: 'Behance', href: 'https://www.behance.net/rukurustd' },
     { label: 'WhatsApp', href: 'https://wa.me/62881081937959' },
   ],
   about: {
