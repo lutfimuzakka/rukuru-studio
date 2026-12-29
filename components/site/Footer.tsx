@@ -4,6 +4,7 @@ import { Reveal } from '@/components/motion/Reveal'
 import { BackToTop } from './BackToTop'
 import { Clock } from './Clock'
 import { Year } from './Year'
+import { RukuruLogo } from './Logo'
 
 const menu = [
   { href: '/', label: 'Home' },
@@ -56,7 +57,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
             className="font-[family-name:var(--font-display)] text-[1.35rem] font-bold uppercase tracking-[-0.01em]"
             aria-label="Rukuru Studio, home"
           >
-            Rukuru
+            <RukuruLogo />
           </Link>
           <p className="mt-5 max-w-[26ch] text-stone">{settings.tagline} Simple. Strategic. Unforgettable.</p>
         </div>

@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useLayoutEffect, useRef, useState, ViewTransition } from 'react'
 import { gsap, prefersReducedMotion } from '@/components/motion/gsap'
+import { RukuruLogo } from './Logo'
 
 const nav = [
   { href: '/work', label: 'Work' },
@@ -109,7 +110,7 @@ export function Header() {
           className="font-[family-name:var(--font-display)] text-[1.25rem] font-bold uppercase tracking-[-0.01em]"
           aria-label="Rukuru Studio, home"
         >
-          Rukuru
+          <RukuruLogo />
         </Link>
 
         <div className="flex items-center">
