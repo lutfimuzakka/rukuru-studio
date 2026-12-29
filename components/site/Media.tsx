@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import { LoadingImage, LoadingVideo } from './MediaLoaders'
 import type { Media as MediaType } from '@/lib/content'
 
 function ratioLabel(r: number) {
@@ -20,7 +20,7 @@ export function Media({ media, sizes = '100vw', priority = false, className = ''
   if (media.video) {
     return (
       <div className={`relative overflow-hidden ${className}`} style={style}>
-        <video className="absolute inset-0 h-full w-full object-cover" src={media.video} autoPlay muted loop playsInline preload="metadata" aria-label={media.alt} />
+        <LoadingVideo src={media.video} alt={media.alt} />
       </div>
     )
   }
@@ -28,7 +28,7 @@ export function Media({ media, sizes = '100vw', priority = false, className = ''
   if (media.src) {
     return (
       <div className={`relative overflow-hidden ${className}`} style={style}>
-        <Image src={media.src} alt={media.alt} fill sizes={sizes} priority={priority} className="object-cover" />
+        <LoadingImage src={media.src} alt={media.alt} sizes={sizes} priority={priority} />
       </div>
     )
   }

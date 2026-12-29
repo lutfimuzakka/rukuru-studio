@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Sanity seed media (already uploaded to Sanity; too big for the repo)
+/sanity/seed/media/
