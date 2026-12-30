@@ -4,6 +4,8 @@ import { SpreadHeadline } from '@/components/motion/SpreadHeadline'
 import { HeroStage } from '@/components/site/HeroStage'
 import { ProjectCard } from '@/components/site/ProjectCard'
 import { ServicesScroll } from '@/components/site/ServicesScroll'
+import { WorkMotion } from '@/components/motion/WorkMotion'
+import { ScrollWords } from '@/components/motion/ScrollWords'
 import { getFeaturedProjects, getServices, getSettings } from '@/lib/content'
 
 export default async function HomePage() {
@@ -24,37 +26,48 @@ export default async function HomePage() {
         />
       </section>
 
-      {/* Selected work: asymmetric two-column rhythm, the first piece largest. */}
-      <section className="wrap mt-24 md:mt-40" aria-labelledby="work-heading">
-        <div className="flex items-end justify-between gap-6">
-          <Reveal as="h2" variant="lines" className="t-h1" >
-            <span id="work-heading">Selected work</span>
-          </Reveal>
-          <Link href="/work" className="link mb-2 shrink-0">All projects</Link>
-        </div>
-        <div className="mt-12 grid gap-x-[var(--gutter)] gap-y-20 md:grid-cols-12">
-          {projects.map((project, i) => (
-            <Reveal
-              key={project.slug}
-              className={
-                i % 3 === 0
-                  ? 'md:col-span-7'
-                  : i % 3 === 1
-                    ? 'md:col-span-4 md:col-start-9 md:mt-48'
-                    : 'md:col-span-5 md:col-start-3'
-              }
-            >
-              <ProjectCard project={project} sizes="(min-width: 768px) 58vw, 100vw" priority={i === 0} />
-            </Reveal>
-          ))}
-        </div>
-      </section>
+      {/* Selected work: asymmetric two-column rhythm, the first piece largest.
+          Cards slide in from their side and drift with the scroll (WorkMotion). */}
+      <WorkMotion className="wrap mt-24 md:mt-40">
+        <section aria-labelledby="work-heading">
+          <div className="flex items-end justify-between gap-6">
+            <div data-work-title>
+              <Reveal as="h2" variant="lines" className="t-h1">
+                <span id="work-heading">Selected work</span>
+              </Reveal>
+            </div>
+            <Link href="/work" className="link mb-2 shrink-0">All projects</Link>
+          </div>
+          <div className="mt-12 grid gap-x-[var(--gutter)] gap-y-20 md:grid-cols-12">
+            {projects.map((project, i) => {
+              // Left column: first card from the left, later ones rise from below. Right column: from the right.
+              const col = i % 3 === 1 ? 'right' : 'left'
+              const from = col === 'right' ? 'right' : i === 0 ? 'left' : 'bottom'
+              return (
+                <div
+                  key={project.slug}
+                  data-work-card
+                  data-col={col}
+                  data-from={from}
+                  className={
+                    i % 3 === 0
+                      ? 'md:col-span-7'
+                      : i % 3 === 1
+                        ? 'md:col-span-4 md:col-start-9 md:mt-48'
+                        : 'md:col-span-5 md:col-start-3'
+                  }
+                >
+                  <ProjectCard project={project} sizes="(min-width: 768px) 58vw, 100vw" priority={i === 0} />
+                </div>
+              )
+            })}
+          </div>
+        </section>
+      </WorkMotion>
 
-      {/* Studio statement */}
+      {/* Studio statement: words light up as you read down. */}
       <section className="wrap mt-32 grid gap-8 md:mt-48 md:grid-cols-12">
-        <Reveal as="p" variant="lines" className="t-h2 md:col-span-9 md:col-start-4">
-          {settings.intro}
-        </Reveal>
+        <ScrollWords text={settings.intro} className="t-h2 md:col-span-9 md:col-start-4" />
       </section>
 
       {/* Services: pinned while scrolling, one at a time. */}

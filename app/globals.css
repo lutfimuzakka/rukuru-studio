@@ -236,6 +236,10 @@ body {
   .wwd-card { justify-content: flex-start; }
 }
 
+/* Words that light up on scroll (ScrollWords). Only dimmed once the script runs. */
+.words-dim [data-w] { color: #cdcdc7; transition: color 0.25s; }
+.words-dim [data-w].on { color: var(--ink); }
+
 /* Lenis */
 html.lenis,
 html.lenis body {

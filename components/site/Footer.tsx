@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import type { SiteSettings } from '@/lib/content'
-import { Reveal } from '@/components/motion/Reveal'
+import { RiseOnScroll } from '@/components/motion/RiseOnScroll'
 import { BackToTop } from './BackToTop'
 import { Clock } from './Clock'
 import { Year } from './Year'
@@ -34,9 +34,9 @@ export function Footer({ settings }: { settings: SiteSettings }) {
       {/* Call to action, after fleava.com: one large line with a rule under it. */}
       <div className="wrap border-t border-line pt-24 pb-20 md:pt-32 md:pb-28">
         <Link href="/contact" className="group inline-block max-w-full" data-cursor="Talk">
-          <Reveal as="span" variant="lines" className="t-display block">
-            Let&rsquo;s talk.
-          </Reveal>
+          <span className="block overflow-hidden pb-[0.08em]">
+            <RiseOnScroll className="t-display block">Let&rsquo;s talk.</RiseOnScroll>
+          </span>
           <span aria-hidden className="relative mt-4 block h-[2px] w-full overflow-hidden bg-ink/80 md:mt-6">
             <span className="absolute inset-0 origin-left scale-x-0 bg-ultramarine transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-x-100" />
           </span>
