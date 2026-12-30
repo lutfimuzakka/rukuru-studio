@@ -59,7 +59,11 @@ export function Footer({ settings }: { settings: SiteSettings }) {
           >
             <RukuruLogo />
           </Link>
-          <p className="mt-5 max-w-[26ch] text-stone">{settings.tagline} Simple. Strategic. Unforgettable.</p>
+          {/* Tagline always on two lines, at every screen size. */}
+          <p className="mt-5 text-stone">
+            <span className="block whitespace-nowrap">{settings.tagline}</span>
+            <span className="block whitespace-nowrap">Simple &middot; Strategic &middot; Unforgettable</span>
+          </p>
         </div>
 
         <div className="lg:col-span-2 lg:col-start-5">
