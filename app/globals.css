@@ -188,6 +188,54 @@ body {
   }
 }
 
+/* ───────────────── What we do (Home) ─────────────────
+   The section pins for one screen per service. Titles on the left, the active
+   description on the right, both columns the same height. */
+.wwd { height: calc(var(--n) * 90svh + 100svh); }
+.wwd-stage { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-top: 5rem; }
+.wwd-body { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.25rem; align-items: stretch; }
+.wwd-idx { grid-column: 1 / span 6; margin: 0; padding: 0; list-style: none; }
+.wwd-idx li {
+  display: flex; align-items: baseline; gap: 0.25em;
+  font-family: var(--font-display); font-weight: 500; letter-spacing: -0.04em; line-height: 0.98;
+  font-size: clamp(2.6rem, min(7.2vw, 11svh), 6.6rem);
+  color: #cdcdc7;
+  transition: color 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.wwd-idx sup { font-family: var(--font-sans); font-size: 0.9rem; font-weight: 400; letter-spacing: 0; transform: translateY(-1.6em); font-variant-numeric: tabular-nums; }
+.wwd-idx li.on { color: var(--ink); transform: translateX(0.12em); }
+.wwd-idx li.on sup { color: var(--ultramarine); }
+.wwd-desc { grid-column: 8 / span 5; position: relative; }
+.wwd-card {
+  position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 1.75rem;
+  padding-block: clamp(0.35rem, 1vw, 0.9rem) clamp(0.2rem, 0.6vw, 0.6rem); pointer-events: none;
+}
+.wwd-lead { margin: 0; font-size: clamp(1.35rem, 2.3vw, 2.1rem); line-height: 1.2; letter-spacing: -0.02em; }
+.wwd-ln { display: block; overflow: hidden; padding-bottom: 0.06em; }
+.wwd-ln > span { display: block; transform: translateY(100%); opacity: 0; transition: transform 0.35s cubic-bezier(0.5, 0, 0.75, 0), opacity 0.3s ease-in; }
+.wwd-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.4rem; }
+.wwd-list li { display: flex; gap: 0.9rem; opacity: 0; transition: opacity 0.25s ease-in; }
+.wwd-list li span:first-child { width: 1.6em; color: var(--stone); font-variant-numeric: tabular-nums; }
+/* The incoming card waits for the outgoing one to leave. */
+.wwd-card.on { pointer-events: auto; --d: 0.38s; }
+.wwd-card.on .wwd-ln > span { transform: none; opacity: 1; transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1) var(--d), opacity 0.6s ease-out var(--d); }
+.wwd-card.on .wwd-ln:nth-child(2) > span { transition-delay: calc(var(--d) + 0.06s); }
+.wwd-card.on .wwd-ln:nth-child(3) > span { transition-delay: calc(var(--d) + 0.12s); }
+.wwd-card.on .wwd-ln:nth-child(4) > span { transition-delay: calc(var(--d) + 0.18s); }
+.wwd-card.on .wwd-list li { opacity: 1; transition: opacity 0.7s ease-out calc(var(--d) + 0.3s); }
+.wwd-card.on .wwd-list li:nth-child(2) { transition-delay: calc(var(--d) + 0.36s); }
+.wwd-card.on .wwd-list li:nth-child(3) { transition-delay: calc(var(--d) + 0.42s); }
+.wwd-card.on .wwd-list li:nth-child(4) { transition-delay: calc(var(--d) + 0.48s); }
+.wwd-card.out .wwd-ln > span { transform: translateY(-100%); }
+@media (max-width: 767px) {
+  .wwd-body { gap: 1.75rem; }
+  .wwd-idx { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0 0.3em; }
+  .wwd-idx li { font-size: clamp(1.6rem, 8vw, 2.4rem); }
+  .wwd-idx sup { display: none; }
+  .wwd-desc { grid-column: 1 / -1; min-height: 19rem; }
+  .wwd-card { justify-content: flex-start; }
+}
+
 /* Lenis */
 html.lenis,
 html.lenis body {

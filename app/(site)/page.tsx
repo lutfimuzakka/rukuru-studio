@@ -3,6 +3,7 @@ import { Reveal } from '@/components/motion/Reveal'
 import { SpreadHeadline } from '@/components/motion/SpreadHeadline'
 import { HeroStage } from '@/components/site/HeroStage'
 import { ProjectCard } from '@/components/site/ProjectCard'
+import { ServicesScroll } from '@/components/site/ServicesScroll'
 import { getFeaturedProjects, getServices, getSettings } from '@/lib/content'
 
 export default async function HomePage() {
@@ -56,20 +57,10 @@ export default async function HomePage() {
         </Reveal>
       </section>
 
-      {/* Services, as a quiet list. */}
-      <section className="wrap mt-32 md:mt-48" aria-labelledby="services-heading">
-        <h2 id="services-heading" className="t-small text-stone">What we do</h2>
-        <ul className="mt-6 border-t border-line">
-          {services.map((s) => (
-            <li key={s.slug} className="border-b border-line">
-              <Link href={`/services#${s.slug}`} className="group grid gap-2 py-7 md:grid-cols-12 md:items-baseline">
-                <span className="t-h1 transition-colors duration-200 group-hover:text-ultramarine md:col-span-6">{s.title}</span>
-                <span className="text-stone md:col-span-5 md:col-start-8">{s.description}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+      {/* Services: pinned while scrolling, one at a time. */}
+      <div className="mt-32 md:mt-48">
+        <ServicesScroll services={services} />
+      </div>
     </>
   )
 }
