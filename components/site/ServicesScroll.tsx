@@ -6,7 +6,7 @@ import type { Service } from '@/lib/content'
 /**
  * "What we do" on Home: the section pins while you scroll through it.
  * Titles form an index on the left; the active one darkens and its description
- * and deliverables take the right column, which matches the index in height.
+ * takes the right column.
  * The old text leaves before the new one arrives, so they never overlap.
  */
 export function ServicesScroll({ services }: { services: Service[] }) {
@@ -56,9 +56,8 @@ export function ServicesScroll({ services }: { services: Service[] }) {
         <div className="wwd-body mt-6 border-t border-line pt-8 md:pt-10">
           <ol className="wwd-idx" aria-label="Services">
             {services.map((s, i) => (
-              <li key={s.slug} className={i === active ? 'on' : undefined} aria-current={i === active || undefined}>
+              <li key={s.slug} className={i === active ? 'on' : undefined} aria-current={i === active || undefined} style={roll(i - active)}>
                 {s.title}
-                <sup>({s.deliverables.length})</sup>
               </li>
             ))}
           </ol>
@@ -72,16 +71,6 @@ export function ServicesScroll({ services }: { services: Service[] }) {
                     </span>
                   ))}
                 </p>
-                {s.deliverables.length > 0 && (
-                  <ul className="wwd-list">
-                    {s.deliverables.map((d, k) => (
-                      <li key={d}>
-                        <span>{String(k + 1).padStart(2, '0')}</span>
-                        <span>{d}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
               </div>
             ))}
           </div>
@@ -89,6 +78,20 @@ export function ServicesScroll({ services }: { services: Service[] }) {
       </div>
     </section>
   )
+}
+
+/**
+ * Mobile only (see .wwd-idx in globals.css): titles roll like a wheel. The active
+ * one sits in the middle at full size, its neighbours above and below are smaller
+ * and faint, the rest are hidden, so the first screen shows two titles, then three.
+ */
+function roll(d: number) {
+  const a = Math.abs(d)
+  return {
+    ['--o' as string]: d,
+    ['--s' as string]: a === 0 ? 1 : a === 1 ? 0.6 : 0.45,
+    ['--a' as string]: a === 0 ? 1 : a === 1 ? 0.4 : 0,
+  }
 }
 
 function splitLines(text: string, n: number) {
