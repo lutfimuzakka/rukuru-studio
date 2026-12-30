@@ -18,6 +18,7 @@ export const settings: SiteSettings = {
   socials: [
     { label: 'Instagram', href: 'https://www.instagram.com/rukurustd/' },
     { label: 'Behance', href: 'https://www.behance.net/rukurustd' },
+    { label: 'Dribbble', href: 'https://dribbble.com/rukurustd' },
     { label: 'WhatsApp', href: 'https://wa.me/62881081937959' },
   ],
   about: {
