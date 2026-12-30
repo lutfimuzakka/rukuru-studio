@@ -189,9 +189,9 @@ body {
 }
 
 /* ───────────────── What we do (Home) ─────────────────
-   The section pins for one screen per service. Titles on the left, the active
+   The section pins for about one wheel flick per service. Titles on the left, the active
    description on the right, both columns the same height. */
-.wwd { height: calc(var(--n) * 90svh + 100svh); }
+.wwd { height: calc(var(--n) * 38svh + 100svh); }
 .wwd-stage { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-top: 5rem; }
 .wwd-body { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.25rem; align-items: stretch; }
 .wwd-idx { grid-column: 1 / span 6; margin: 0; padding: 0; list-style: none; }
